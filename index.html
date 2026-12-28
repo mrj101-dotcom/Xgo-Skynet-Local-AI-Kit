@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xgo Skynet Local AI Kit v1000.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050807;color:#d7ffe0;font-family:ui-monospace,Menlo,Consolas,monospace}
+a{color:#5dff9a}.rail{position:fixed;left:0;top:0;bottom:0;width:64px;background:#0a120d;border-right:1px solid #1e3a28;display:flex;flex-direction:column;align-items:center;padding:10px 0;gap:8px;overflow-y:auto;z-index:10}
+.rail button{width:48px;min-height:52px;background:#101c14;color:#d7ffe0;border:1px solid #234632;border-radius:12px;cursor:pointer;font-size:18px}
+.rail button small{display:block;font-size:8px}.rail button.active{background:#14532d;border-color:#5dff9a}
+main{margin-left:64px;padding:18px 14px 60px;max-width:980px}.hero,.card{background:#0a120d;border:1px solid #1e3a28;border-radius:16px;padding:18px;margin:0 0 16px}
+h1{font-size:28px}h2{color:#5dff9a}.badge{display:inline-block;border:1px solid #5dff9a;border-radius:999px;padding:3px 10px;font-size:12px}
+.warn{border-left:4px solid #ffb020;background:#171207;padding:12px;border-radius:8px}.honest{border-left:4px solid #5dff9a;background:#07170d;padding:12px;border-radius:8px}
+pre{background:#020403;border:1px solid #234632;border-radius:8px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.cmd{display:flex;gap:8px;margin:8px 0}.cmd pre{flex:1;margin:0}.copy{background:#14532d;color:#fff;border:1px solid #5dff9a;border-radius:8px;padding:0 14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.step{cursor:pointer}
+label{display:block;margin:10px 0}input{width:100%;padding:12px;border-radius:8px;border:1px solid #234632;background:#020403;color:#d7ffe0;font:inherit}
+button.action{background:#14532d;color:#fff;border:1px solid #5dff9a;border-radius:10px;padding:12px 16px;cursor:pointer;font:inherit}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#101c14;color:#d7ffe0;border:1px solid #234632;border-radius:999px;padding:9px 14px;cursor:pointer}.tabs button.active{background:#14532d}
+.check label{display:flex;gap:10px}.check input{width:auto}.progress{height:12px;background:#102016;border-radius:999px;overflow:hidden}.progress div{height:100%;background:#5dff9a;width:0}
+footer{color:#8fb99b;font-size:13px}@media(max-width:520px){h1{font-size:23px}.cmd{flex-direction:column}.copy{padding:10px}}
+</style></head><body>
+<nav class="rail" aria-label="Sections">
+<button data-go="home" class="active">⌂<small>HOME</small></button>
+<button data-go="step1">👁<small>STEP 1</small></button>
+<button data-go="step2">⚖<small>STEP 2</small></button>
+<button data-go="step3">💻<small>STEP 3</small></button>
+<button data-go="step4">🤖<small>STEP 4</small></button>
+<button data-go="done">✓<small>DONE?</small></button></nav>
+<main>
+<section id="home" class="hero"><span class="badge">XGO • v1000.0 • US$19 suggested</span>
+<h1>Skynet Local AI Kit</h1>
+<p>Do the first four steps from the “Download Skynet” video — properly, legally, and on your own computer.</p>
+<div class="honest"><strong>Honest limits:</strong> This kit is a guide and checklist tool in your browser. It does <strong>not</strong> bundle AI model weights, does not download anything for you, and is not legal advice. “Skynet” is the video’s rhetorical title — no literal Skynet product here. You install Ollama and pull a model yourself from official sites.</div>
+<div class="grid">
+<div class="card step" data-go="step1"><h3>1 👁 Regulation watch</h3><p>What labs/governments are tightening, plain English.</p></div>
+<div class="card step" data-go="step2"><h3>2 ⚖ TRACE Act readiness</h3><p>Proposed registration/KYC claims — proposed, not law.</p></div>
+<div class="card step" data-go="step3"><h3>3 💻 Run AI locally</h3><p>Ollama + Qwen wizard: Windows, Linux, Mac.</p></div>
+<div class="card step" data-go="step4"><h3>4 🤖 Hermes agents</h3><p>Safe local agent templates, ask-first rules.</p></div></div>
+<p>Overall checklist progress</p><div class="progress"><div id="bar"></div></div><p id="pct">0% done</p></section>
+<section id="step1" class="card"><h2>Step 1 — Regulation watch</h2>
+<p><span class="badge">NEWS / CLAIMS — NOT LEGAL ADVICE</span></p>
+<p>The video’s argument: frontier AI is becoming closed and permissioned. Labs trained on public material, then restrict access, patent discoveries, and add safeguards after engaging with governments. Examples shown included Google DeepMind/Gemini cryptanalysis safeguards (stopping Gemini being used to break widely used cryptography), an NSA/CISA post-quantum migration advisory, and updated prohibited-use policies.</p>
+<p>Plain English: cloud AI can change rules, prices, or availability overnight. A model already on your PC keeps working offline under its licence.</p>
+<h3>What to watch — checklist</h3><div class="check">
+<label><input type="checkbox"> Labs tightening access: identity checks, waitlists, region blocks, “approved use” forms.</label>
+<label><input type="checkbox"> Safeguard changes: models refusing whole topics (e.g. cryptanalysis) after government engagement.</label>
+<label><input type="checkbox"> Open-weight releases slowing, or licences getting more restrictive.</label>
+<label><input type="checkbox"> Prices/quotas rising for cloud AI you rely on.</label>
+<label><input type="checkbox"> Official sources only: lab policy pages and government sources, not just videos/social posts.</label>
+<label><input type="checkbox"> Date every claim — rumour, proposal, and law are three different things.</label></div></section>
+
+<section id="step2" class="card"><h2>Step 2 — TRACE Act readiness</h2>
+<p><span class="badge">PROPOSED — NOT LAW</span> <span class="badge">NOT LEGAL ADVICE</span></p>
+<p>As presented in the video, the proposed TRACE Act would require registration/identity details for certain foundation models — name, country, affiliation, verified email, phone, payment details, government ID for individuals, formation/EIN/beneficial-owner details for organisations. The video frames this as KYC-style gatekeeping for downloading/running powerful open models.</p>
+<div class="warn">Treat that as the video’s presentation of a proposal, not a verified statement of current law in Australia or the US. Check official legislative sources before acting.</div>
+<h3>Readiness checklist (legal, sensible either way)</h3><div class="check">
+<label><input type="checkbox"> Download open models legally now from official sources while freely offered.</label>
+<label><input type="checkbox"> Keep each model’s licence with the model — read what it allows.</label>
+<label><input type="checkbox"> Back up model files + installers to an external drive.</label>
+<label><input type="checkbox"> Keep a list: model, tag, date, source URL, licence.</label>
+<label><input type="checkbox"> Never share ID documents with unofficial “registration” sites — phishing risk.</label>
+<label><input type="checkbox"> If a real law passes where you live, follow it — this kit does not help evade law.</label></div></section>
+<section id="step3" class="card"><h2>Step 3 — Run AI locally (Ollama + Qwen)</h2>
+<p>Official tools only: <a href="https://ollama.com" target="_blank" rel="noopener">ollama.com</a> • <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a> • <a href="https://ollama.com/library/qwen3" target="_blank" rel="noopener">Ollama library: qwen3</a></p>
+<h3>3a. Hardware checker</h3>
+<label>System RAM (GB)<input id="ram" type="number" min="2" max="256" value="16"></label>
+<label>GPU VRAM (GB, 0 if none)<input id="vram" type="number" min="0" max="128" value="0"></label>
+<button class="action" id="checkHw">Recommend my model</button><p id="hwOut" aria-live="polite"></p>
+<h3>3b. Install Ollama — pick your system</h3>
+<div class="tabs"><button data-os="windows" class="active">Windows</button><button data-os="linux">Linux</button><button data-os="mac">Mac</button></div>
+<div id="osBox"></div>
+<h3>3c. Pull and run Qwen</h3>
+<p>Starter pick: <strong>qwen3:4b</strong> (about 2.5 GB download). Stronger: <strong>qwen3:8b</strong> (about 5.2 GB). Runtime memory needs are higher than download size.</p>
+<div class="cmd"><pre>ollama pull qwen3:4b</pre><button class="copy">Copy</button></div>
+<div class="cmd"><pre>ollama run qwen3:4b</pre><button class="copy">Copy</button></div>
+<div class="cmd"><pre>ollama list</pre><button class="copy">Copy</button></div>
+<div class="cmd"><pre>ollama show qwen3:4b</pre><button class="copy">Copy</button></div>
+<p><code>ollama show</code> displays the model licence — read and keep it (Step 2).</p>
+<h3>3d. Test prompts</h3>
+<div class="cmd"><pre>Explain in plain English, in 5 bullet points, why running AI locally protects privacy.</pre><button class="copy">Copy</button></div>
+<div class="cmd"><pre>Write a short checklist for backing up my computer this weekend.</pre><button class="copy">Copy</button></div>
+<div class="cmd"><pre>Summarise the text I paste next, then list 3 questions it leaves unanswered:</pre><button class="copy">Copy</button></div>
+<h3>3e. Offline verification checklist</h3><div class="check">
+<label><input type="checkbox"> Ollama installed from ollama.com only.</label>
+<label><input type="checkbox"> Model pulled: ollama list shows qwen3:4b (or my chosen size).</label>
+<label><input type="checkbox"> Wi-Fi/ethernet OFF, then ollama run qwen3:4b still answered a test prompt.</label>
+<label><input type="checkbox"> Licence read via ollama show and saved.</label>
+<label><input type="checkbox"> Model backed up to external drive.</label></div></section>
+<section id="step4" class="card"><h2>Step 4 — Hermes agents (safe local templates)</h2>
+<p>The video installs Hermes agents locally for tasks like security reviews of local repositories. Honest limit: this page does not run agents or install Hermes — it prepares safe copyable templates for your local model or an agent tool you choose.</p>
+<div class="warn"><strong>Safety rules:</strong> local only • ask before any action/file change • never paste passwords, keys, wallet seeds or ID documents • review every output • agents advise, you decide.</div>
+<h3>Template A — Security review (read-only)</h3>
+<div class="cmd"><pre>You are a local security-review assistant running offline.
+Rules: read-only advice only. Do not change, delete, upload or send anything.
+Never ask for passwords, keys or personal documents.
+Task: review the code/text I paste and list: 1) risks, 2) severity, 3) plain-English fixes.
+Ask me before suggesting any command that changes my system.</pre><button class="copy">Copy</button></div>
+<h3>Template B — Everyday tasks</h3>
+<div class="cmd"><pre>You are my local everyday assistant running offline.
+Rules: draft and summarise only. Ask before I send, buy, book or delete anything.
+Never ask for passwords, banking details or ID documents.
+Task: help me plan, summarise and write drafts, short and plain English.</pre><button class="copy">Copy</button></div>
+<h3>Template C — Agent config starter</h3>
+<div class="cmd"><pre># Xgo local agent starter
+model: qwen3:4b
+endpoint: localhost port 11434
+mode: ask-before-action
+network: off
+credentials: never-request
+file_changes: require-approval
+logging: local-only</pre><button class="copy">Copy</button></div>
+<p>Ollama local API normally listens on port 11434 on your own machine — do not expose it to the internet.</p>
+<h3>Agent checklist</h3><div class="check">
+<label><input type="checkbox"> Agent points at my local model, not a cloud account.</label>
+<label><input type="checkbox"> Ask-before-action ON for file changes, sending, buying, deleting.</label>
+<label><input type="checkbox"> No credentials/secrets in prompts, ever.</label>
+<label><input type="checkbox"> I review outputs before using them.</label>
+<label><input type="checkbox"> Network-off test passed for offline tasks.</label></div></section>
+<section id="done" class="card"><h2>Done?</h2>
+<p>When all four checklists are ticked: regulation watch understood, TRACE-ready legally, Qwen runs offline, agent templates safe.</p>
+<button class="action" id="reset">Reset all checklists</button></section>
+<footer>© 2026 Joel Garland / Xgo — All Rights Reserved. Ask first before coding; pull requests only, moelzy merges. Suggested US$19. Not legal advice. Ollama/Qwen trademarks of their owners; not affiliated.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});$$('.rail button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))}
+$$('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+function wireCopy(scope){$$(scope+' .copy').forEach(btn=>btn.onclick=async()=>{try{await navigator.clipboard.writeText(btn.previousElementSibling.innerText);btn.textContent='Copied ✓'}catch(e){btn.textContent='Select + copy'}setTimeout(()=>btn.textContent='Copy',1600)})}
+wireCopy('main');
+function cmd(t){return '<div class="cmd"><pre>'+t+'</pre><button class="copy">Copy</button></div>'}
+const host='ollama.com';
+const OS={
+windows:'<p>Installer from '+host+'/download, or PowerShell:</p>'+cmd('irm https://'+host+'/install.ps1 | iex')+cmd('ollama --version'),
+linux:'<p>Terminal (official script):</p>'+cmd('curl -fsSL https://'+host+'/install.sh | sh')+cmd('ollama --version'),
+mac:'<p>Download from '+host+'/download, drag to Applications, or Terminal:</p>'+cmd('curl -fsSL https://'+host+'/install.sh | sh')+cmd('ollama --version')};
+function setOS(k){$('#osBox').innerHTML=OS[k];$$('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.os===k));wireCopy('#osBox')}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>setOS(b.dataset.os)));setOS('windows');
+function recommend(ram,vram){const mem=Math.max(ram||0,(vram||0)*1.6);
+if(mem<6)return['qwen3:1.7b','Lightweight starter, about 1.4 GB download.'];
+if(mem<12)return['qwen3:4b','Best starter for most PCs, about 2.5 GB download.'];
+if(mem<24)return['qwen3:8b','Balanced quality/speed, about 5.2 GB download.'];
+return['qwen3:14b','Stronger model for high-memory machines — check library size first.']}
+$('#checkHw').addEventListener('click',()=>{const[m,why]=recommend(+$('#ram').value,+$('#vram').value);
+$('#hwOut').innerHTML='<strong>Recommended: '+m+'</strong> — '+why+'<br>Run: <code>ollama pull '+m+'</code> then <code>ollama run '+m+'</code>. Estimate only; leave headroom for your OS.'});
+const boxes=$$('.check input');
+function update(){const d=boxes.filter(b=>b.checked).length,p=boxes.length?Math.round(d/boxes.length*100):0;$('#bar').style.width=p+'%';$('#pct').textContent=p+'% done ('+d+'/'+boxes.length+')'}
+function save(){try{localStorage.setItem('xgo-skynet-checks',JSON.stringify(boxes.map(b=>b.checked)))}catch(e){}update()}
+try{const s=JSON.parse(localStorage.getItem('xgo-skynet-checks')||'[]');boxes.forEach((b,i)=>b.checked=!!s[i])}catch(e){}
+boxes.forEach(b=>b.addEventListener('change',save));update();
+$('#reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);save()});
+</script></body></html>
